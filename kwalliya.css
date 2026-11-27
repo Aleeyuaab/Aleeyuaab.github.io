@@ -1,8 +1,5 @@
-   body{
-
-	   margin: 0;
-	   padding: 0;
-   }
+ html{scroll-behavior: smooth;}
+ 
   .navbar {
     display: flex;
     justify-content: space-between;
@@ -63,22 +60,15 @@
   
   @media (min-width: 600px) {
   .hero_image img {
-	object-fit: cover;
-	width: 90% !important; 
-	height: 90px;
+	width: auto; 
+	height: 100px;
 	object-fit:cover;
 	border-radius:50%; border:4px solid transparent;
-	box-shadow:0 10px 28px rgba(13,110,253,0.25); 
+	box-shadow:rgba(0,0,0,0.0.1); 
 	margin: 35px 25px;
 	}
   }
-
-
- @media (min-width: 600px) {
-.hero_container .hero_content {
-	 width: 100%;
-	}
- }
+  
   
   @media (max-width: 600px) {
   .hero_image {
@@ -88,15 +78,21 @@
   
   
   @media (max-width: 600px){
-  .Skills h3 {
-   color: green;
-   font-size: 35px;
-   font-style: italic;
-   text-decoration: underline;
-   font-family: Arial;
-   text-align: center;
+  .Skills h3{
+      color: green;
+	  margin-top: 20px auto;
+	  padding: 12px;
+	  font-weight: 600;
+	  font-size: 30px;
+	  text-align: center;
     }
   }
+
+   @media (max-width: 600px){
+   .Skills{
+	  margin-top: 200px; 
+   }
+   }
   
 /* Animations here */ 
 
@@ -118,20 +114,7 @@
   50%{transform: translateY(-20px) scale(1);}
   }
  
-  
-  @keyframes scroll {
-	  
-	  from {
-		  opacity: 0;
-		  transform: scale(0.9);
-	  }
-	  
-	   to {
-		  opacity: 1;
-		  transform: scale(1);
-	  } 
-  }
-  
+   
  @keyframes photo_sample{
 	 
 	 0% {
@@ -144,49 +127,23 @@
  }
  
  
-  @keyframes footer_change_bg{
+ @keyframes  services{
 	 
 	 from {
-		 background-image: linear-gradient(360deg, lightgreen, mediumseagreen);
+		 transform: translateY(35px) scale(0.8); opacity: 0;
 	 }
 	 
 	  to {
-		background-image: linear-gradient(45deg, green, lightgreen);
-	 }
- }
-  
-  
-   @keyframes footer{
-	 
-	 0%{
-		 color: yellow;
-	 }
-	 
-	   50%{
-		 color: lightgreen;
-	 }
-	 
-	  75%{
-		 color: seagreen;
-	 }
-	 
-	  100%{
-		 color: white;
-	 }
- }
+          transform: translateY(0) scale(1); opacity: 1;
+	  }
+    }
  
  
- @keyframes  Scroll_animation{
-	 
-	 from {
-		 transform: translateY(40px) scale(0.8); opacity: 0;
-	 }
-	 
-	  to {
-transform: translateY(0) scale(1); opacity: 1;
-	 }
+ @keyframes blink {
+	 0%{opacity: 1;}
+	 75%{opacity: 0;}
+	 100%{opacity: 1;}
  }
- 
   
   /* End Of Animations Here*/ 
   
@@ -195,10 +152,11 @@ transform: translateY(0) scale(1); opacity: 1;
    gap: 200px;
    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
    margin-top: 230px;
-   padding: 30px;
+   padding: 20px;
    justify-content: center;
    align-items: center;
    box-sizing: border-box;
+   text-align: center;
   }
   
     .hero_image {
@@ -206,10 +164,11 @@ transform: translateY(0) scale(1); opacity: 1;
 	}
 	
 	.hero_image img {
-	height: 350px;
+	height: 355px;
     border-radius: 10rem;
 	border-top: 1px solid white;
 	border-bottom: 1px solid white;
+	object-fit: cover;
 	}
   
   .hero_container .hero_content {
@@ -228,63 +187,84 @@ transform: translateY(0) scale(1); opacity: 1;
    .hero_content p {
    text-align: center;
    color: white;
-   font-size: 30px;
-   padding: 10px;
-   line-height: 1.7;
+   font-size: 23px;
+   line-height: 1.5;
   }
   
   .Skills {
-   display: grid;
-   gap: 55px;
-   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-   margin-top: 400px;
-   justify-content: center;
-   align-items: center;
-   background: white;
-   transition: 4s;
-   width: 100%;
-   box-sizing: border-box;
-   over-x: 0;
-   max-width: 680px;
-	  
+	  margin-bottom: 200px;
   }
   
-   .Skills h3 {
-   color: green;
-   font-size: 40px;
-   font-style: italic;
-   text-decoration: underline;
-   font-family: Arial;
-   }
   
-  .Skills .box {
-  background-color: #0a7a3d; /* your dark green */
-  color: white;
-  width: 100%;
-  max-width: 400px; /* don't be too wide on big phone */
-  padding: 18px 20px;
-  border-radius: 10px;
-  text-align: center;
-  font-weight: bold;
-  font-size: 16px;
-  box-sizing: border-box;
-  margin: 0 auto; /* center it */
-  cursor: pointer;
-  animation: Scroll_animation 1s linear both;
-  animation-timeline: view();
-  animation-range: entry 0% cover 50%;		  
+  .Skills h3 {
+	   color: green;
+	  font-size: auto;
+	  margin-top: 20px auto;
+	  padding: 12px;
+	  font-weight: 600;
+	  font-size: 40px;
+	  text-align: center;
   }
   
-   .Skills .box:active {   
-    background: lightgreen;
-    border-left: 5px solid green;	
-   }
+  .Skills .grid {
+	  display: grid;
+	  gap: 60px;
+	  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
   
-  .Skills .box p {
-  text-align: center;
-  color: white;
-  font-family: Arial;
-  font-size: 25px;
+  .Skills .grid .box {
+	  padding: 20px;
+	  color: white;
+	  background: green;
+	  font-weight: 600;
+	  font-size: 24px;
+	  text-align: center;
+	  border-radius: 5px;
+      animation: services 1s linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 50%;	  
+  }
+  
+  .Services {
+	  margin-top: 150px;
+  }
+  
+ .Services h3 {
+	   color: green;
+	  font-size: auto;
+	  margin-top: 20px auto;
+	  padding: 12px;
+	  font-weight: 600;
+	  font-size: 40px;
+	  text-align: center;
+  }
+  
+.Services .skl_boxes{
+	 display: grid;
+	 grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+	 gap: 1em;
+ }
+ 
+ .skl_boxes .box {
+	 padding: 15px 5px;
+	 margin: 20px auto;
+ }
+  .box h4 {
+	  color: seagreen;
+	  font-size: 23px;
+	  font-weight: 600;
+	  margin: 10px 0 10px;
+  }
+  
+  .box ul {
+	  margin: 10px 0 30px;
+  }
+  
+  .box ul li {
+	  color: green;
+	  padding: 15px 0 10px;
+	  font-weight: bold;
+	  font-family: Arial;
   }
   
   .sample {
@@ -308,15 +288,12 @@ transform: translateY(0) scale(1); opacity: 1;
     flex-shrink: 0;	
  }
  
- .sample .photo_wrapper img:hover {
-	 filter: blur(1.5px);
- }
-  
   .About {
-   background: #f8fdf8;
+     background: #f8fdf8;
 	 border-left: 5px solid #4CAF50;
 	 padding: 20px;
 	 margin: 10px 0;
+	 border-radius: 10px;
 	 border-radius: 10px;
   }
   
@@ -328,17 +305,19 @@ transform: translateY(0) scale(1); opacity: 1;
 
  .About p {
 	 
-	color: #333;
 	line-height: 1.7;
+	 color: #333;
+	 text-overflow: ellipsis;
  }
  
  .mission {
 	 background: #f8fdf8;
 	 border-left: 5px solid #4CAF50;
 	 padding: 20px;
-	 margin: 25px 0;
-	 border-radius: 10px;0;
+	 margin: 10px 0;
 	 border-radius: 10px;
+	 border-radius: 10px;
+	 margin-top: 45px;
  }
  
  .mission h2 {
@@ -349,6 +328,7 @@ transform: translateY(0) scale(1); opacity: 1;
  .mission p {
 	 line-height: 1.7;
 	 color: #333;
+	 text-overflow: ellipsis;
  }
  
  .contact {
@@ -356,6 +336,7 @@ transform: translateY(0) scale(1); opacity: 1;
 	 padding: 20px;
 	 margin: 20px 0px;
 	 border-radius: 10px;
+	 margin-top: 50px;
  }
  
   .contact h2 {
@@ -376,9 +357,8 @@ transform: translateY(0) scale(1); opacity: 1;
 	      text-align:center;
           background: seagreen; 
 		  color: white; 
-		  font-size: 20px;
-		  font-weight: 700;
-		  margin-top: 75px;
+		  padding: 20px;
+		  margin-top: 30px;
 		  }
 .footer b
     {
